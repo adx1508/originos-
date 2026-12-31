@@ -1,69 +1,69 @@
-姓名: 上传扩展模块
-描述: 上传 LSPosed 模块 APK，机器人自动校验后发布到公开模块仓库
-标题: "[模块上传] "
-身体:
-  - 类型: 标记下来
-    属性:
-      价值: |
+name: 上传扩展模块
+description: 上传 LSPosed 模块 APK，机器人自动校验后发布到公开模块仓库
+title: "[模块上传] "
+body:
+  - type: markdown
+    attributes:
+      value: |
         **上传步骤**：先把 APK 拖到下面「模块包」输入框里（手机点输入框右侧的文件图标选择 APK），等框里出现 `https://github.com/user-attachments/...` 链接后，再填写其它项，最后点 Submit。
 
         规则：每人每天最多 2 个；同一个模块 ID 只有原作者或仓库维护者能更新；APK 必须声明 `xposedmodule`。
-  - 类型: 文字区域
-    身份标识: apk
-    属性:
-      标签: 模块包
-      描述: 把 .apk 拖进来，出现 user-attachments 链接即可（不要删掉链接）。
-      占位符: 拖入 .apk 文件
-    验证:
-      必填没有
-  - 类型: 输入
-    身份标识: mid
-    属性:
-      标签: 模块 ID
-      描述: 小写字母/数字/. _ -，2-41 位，发布后不可更改，如 my-module
-    验证:
-      必填没有
-  - 类型: 输入
-    身份标识: 名称
-    属性:
-      标签: 模块名称
-    验证:
-      必填没有
-  - 类型: 输入
-    身份标识: 版本
-    属性:
-      标签: 版本号
-      占位符: 1.0.0
-    验证:
-      必填没有
-  - 类型: 输入
-    身份标识: 编码
-    属性:
-      标签:版本代码
-      描述: 整数，必须比上一版大，可用日期如 2026123101
-    验证:
-      必填没有
-  - 类型: 输入
-    身份标识: summary
-    属性:
-      标签: 一句话简介
-  - 类型: 文字区域
-    身份标识: desc
-    属性:
-      标签: 详细介绍
-  - 类型: 文字区域
-    身份标识: 记录
-    属性:
-      标签：更新日期
-  - 类型: 输入
-    身份标识: author
-    属性:
-      标签: 开发者
-      描述: 显示在模块卡片上的作者名，留空则用你的 GitHub 用户名
-  - 类型: checkboxes
-    身份标识: confirm
-    属性:
-      标签确认
-      选项:
-        - 标签: 我确认这是 LSPosed 模块，且拥有分发权
-          必填没有
+  - type: textarea
+    id: apk
+    attributes:
+      label: 模块包
+      description: 把 .apk 拖进来，出现 user-attachments 链接即可（不要删掉链接）。
+      placeholder: 拖入 .apk 文件
+    validations:
+      required: true
+  - type: input
+    id: mid
+    attributes:
+      label: 模块 ID
+      description: 小写字母/数字/. _ -，2-41 位，发布后不可更改，如 my-module
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: 模块名称
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本号
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: vcode
+    attributes:
+      label: versionCode
+      description: 整数，必须比上一版大，可用日期如 2026123101
+    validations:
+      required: true
+  - type: input
+    id: summary
+    attributes:
+      label: 一句话简介
+  - type: textarea
+    id: desc
+    attributes:
+      label: 详细介绍
+  - type: textarea
+    id: log
+    attributes:
+      label: 更新日志
+  - type: input
+    id: author
+    attributes:
+      label: 开发者
+      description: 显示在模块卡片上的作者名，留空则用你的 GitHub 用户名
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我确认这是 LSPosed 模块，且拥有分发权
+          required: true
