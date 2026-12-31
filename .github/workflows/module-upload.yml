@@ -1,0 +1,29 @@
+name: 模块自动发布
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: module-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: contains(github.event.issue.title, '模块上传')
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 校验并发布模块
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          EVENT_PATH: ${{ github.event_path }}
+        run: python3 .github/scripts/publish_module.py
