@@ -1,0 +1,27 @@
+name: 上传扩展模块
+description: 上传模块 APK，校验通过后发布到公开模块仓库
+title: "[模块上传] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        把模块 APK 传到「模块包」；标题开头的「[模块上传]」不要改。
+  - type: textarea
+    id: package
+    attributes:
+      label: 模块包
+      description: 上传 APK 文件。
+      validations:
+        required: true
+  - type: input
+    id: module_name
+    attributes:
+      label: 模块名称
+  - type: textarea
+    id: module_intro
+    attributes:
+      label: 模块介绍
+  - type: input
+    id: developer
+    attributes:
+      label: 开发者
